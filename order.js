@@ -224,6 +224,8 @@ const orderSchema = new mongoose.Schema(
     },
     poNumber: { type: String, default: "" },
     is_b2b_order: { type: Boolean, default: false },
+    // Trade order contains items ordered beyond available stock
+    has_backorder: { type: Boolean, default: false },
     b2b_subtotal_ex_gst: { type: Number, default: 0 },
     b2b_gst_amount: { type: Number, default: 0 },
     b2b_total_inc_gst: { type: Number, default: 0 },
