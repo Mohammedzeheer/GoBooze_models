@@ -67,6 +67,15 @@ const couponSchema = new mongoose.Schema(
     overrideProductDiscount: {
       type: Boolean,
       default: false,
+    },
+    // Which storefront the coupon can be redeemed on.
+    // Coupons created before this field existed have no value and are
+    // treated as "website" everywhere (queries use { $ne: "trade" }).
+    platform: {
+      type: String,
+      default: "website",
+      enum: ["website", "trade"],
+      index: true,
     }
   },
   {
