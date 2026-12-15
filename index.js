@@ -29,6 +29,7 @@ const orderTransactionModel = require("./order_transaction");
 const inquiryModel = require("./inquiry")
 const ContentManagementModel = require("./content_management")
 const redeemCouponModel = require("./redeem_coupon")
+const tradeSettingsModel = require("./trade_settings");
 const subscriptionModel = require("./subscription");
 const loyaltySettingsModel = require("./LoyaltySettings");
 const loyaltyPointsModel = require("./LoyaltyPoints");
@@ -94,4 +95,5 @@ module.exports = {
   groupTagModel,
   productLabelModel,
   deliveryZoneRequestModel,
+  tradeSettingsModel,
 };
