@@ -93,9 +93,23 @@ const orderSchema = new mongoose.Schema(
       required: false,
       default: false,
     },
+    // NOTE: despite the ref, this holds the RedeemCoupon record _id (see
+    // getCouponDetails). Use couponId below for the actual coupon.
     coupon: {
       type: ObjectId,
       ref: "Coupon",
+      required: false,
+    },
+    // Coupons v2: the real coupon id and its code at order time, used for
+    // per-customer usage limits and reporting.
+    couponId: {
+      type: ObjectId,
+      ref: "Coupon",
+      required: false,
+      index: true,
+    },
+    couponCode: {
+      type: String,
       required: false,
     },
     isCouponUsed: {
