@@ -19,6 +19,23 @@ const CartItemSchema = new mongoose.Schema(
       required: true,
       default: 1,
     },
+    // Bundles: set when this line is part of a packaged bundle (fixed / mix & match).
+    // quantity above stays the total units of this variant (bundleQuantity x
+    // perBundleQuantity), so stock checks and order flows keep working unchanged.
+    bundle: {
+      type: new mongoose.Schema(
+        {
+          bundleId: { type: ObjectId, ref: "Bundle", required: true },
+          // Groups the lines of one bundle selection; same bundle with a
+          // different mix & match selection gets a different lineKey.
+          lineKey: { type: String, required: true },
+          bundleQuantity: { type: Number, required: true, min: 1 },
+          perBundleQuantity: { type: Number, required: true, min: 1 },
+        },
+        { _id: false }
+      ),
+      default: null,
+    },
     status: {
       type: String,
       enum: ["active", "inactive"],

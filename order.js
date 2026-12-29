@@ -112,6 +112,44 @@ const orderSchema = new mongoose.Schema(
       type: String,
       required: false,
     },
+    // Bundles: one entry per bundle (or automatic offer) in the order, with the
+    // rules as they were at purchase. Product lines carry their own share.
+    bundles: {
+      type: [
+        new mongoose.Schema(
+          {
+            bundleId: { type: ObjectId, ref: "Bundle", index: true },
+            bundleCode: String,
+            name: String,
+            type: String,
+            behaviour: String, // packaged | automatic
+            lineKey: String,
+            bundleQuantity: Number,
+            originalTotal: Number,
+            price: Number,
+            discount: Number,
+            allowCoupons: Boolean,
+            items: [
+              {
+                _id: false,
+                variantId: { type: ObjectId, ref: "Variant" },
+                variantName: String,
+                quantity: Number,
+                unitOriginalPrice: Number,
+                allocatedTotal: Number,
+              },
+            ],
+            rulesSnapshot: { type: Object }, // groups + pricing + limits at purchase
+          },
+          { _id: false }
+        ),
+      ],
+      default: [],
+    },
+    bundleDiscountAmount: {
+      type: Number,
+      default: 0,
+    },
     isCouponUsed: {
       type: Boolean,
       required: false,

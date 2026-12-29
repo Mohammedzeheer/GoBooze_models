@@ -53,6 +53,26 @@ const OrderProductsSchema = new mongoose.Schema(
       type: Date,
       required: false,
     },
+    // Bundles: snapshot at purchase time. Later bundle edits never change it.
+    bundle: {
+      type: new mongoose.Schema(
+        {
+          bundleId: { type: ObjectId, ref: "Bundle" },
+          bundleCode: String,
+          name: String,
+          type: String,
+          lineKey: String, // packaged bundles; null for automatic offers
+          bundleQuantity: Number, // bundles (or qualifying sets) this line belongs to
+          perBundleQuantity: Number,
+          unitOriginalPrice: Number, // price per unit before the bundle
+          originalTotal: Number,
+          allocatedTotal: Number, // this line's share of the bundle price
+          discount: Number, // originalTotal - allocatedTotal
+        },
+        { _id: false }
+      ),
+      default: null,
+    },
     status: {
       type: String,
       enum: ["active", "inactive"],

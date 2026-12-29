@@ -46,6 +46,9 @@ const customerRewardProgressModel = require('./CustomerRewardProgress');
 const groupTagModel = require('./group-tag');
 const productLabelModel = require('./product_label');
 const deliveryZoneRequestModel = require('./DeliveryZoneRequest');
+const bundleModel = require("./bundle");
+const counterModel = require("./counter");
+const bundleEngine = require("./lib/bundle.engine");
 
 module.exports = {
   addressModel,
@@ -96,4 +99,7 @@ module.exports = {
   productLabelModel,
   deliveryZoneRequestModel,
   tradeSettingsModel,
+  bundleModel,
+  counterModel,
+  bundleEngine,
 };
